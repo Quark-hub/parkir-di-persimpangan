@@ -1,0 +1,5 @@
+node_modules/
+skor.db
+skor.db-journal
+.env
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "name": "etprof-web",
+  "version": "1.0.0",
+  "description": "Parkir di Persimpangan: simulasi etika & hukum Kota Medan",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --no-warnings=ExperimentalWarning server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

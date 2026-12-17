@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Admin — Lihat Skor | Parkir di Persimpangan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/admin.css" />
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <div class="app-shell admin-shell">
+
+    <!-- LOGIN -->
+    <section id="login-view" class="admin-card login-card">
+      <span class="pill-tag">Mode Admin</span>
+      <h1>🔒 Lihat Skor</h1>
+      <p class="admin-note">Halaman ini khusus admin. Masukkan password untuk melihat seluruh skor pemain.</p>
+      <form id="login-form" class="score-form">
+        <input id="password" type="password" placeholder="Password admin" autocomplete="current-password" required />
+        <button class="btn-primary" type="submit">Masuk</button>
+      </form>
+      <p id="login-status" class="admin-status" role="status"></p>
+      <a class="admin-back" href="/">← Kembali ke game</a>
+    </section>
+
+    <!-- PANEL SKOR -->
+    <section id="panel-view" class="admin-card panel-card hidden">
+      <div class="panel-head">
+        <div>
+          <span class="pill-tag">Mode Admin</span>
+          <h1>📊 Semua Skor Pemain</h1>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-refresh" class="btn-secondary" type="button">↻ Muat Ulang</button>
+          <button id="btn-csv" class="btn-secondary" type="button">⬇ Unduh CSV</button>
+          <button id="btn-logout" class="btn-secondary" type="button">Keluar</button>
+        </div>
+      </div>
+
+      <div id="summary" class="summary-grid"></div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Cari nama pemain…" />
+        <select id="sort">
+          <option value="terbaru">Urutkan: Terbaru</option>
+          <option value="skor">Urutkan: Skor tertinggi</option>
+          <option value="nama">Urutkan: Nama A–Z</option>
+        </select>
+      </div>
+
+      <p id="panel-status" class="admin-status" role="status"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Nama</th><th>🛡️ Integritas</th><th>💰 Uang</th><th>⏱️ Waktu</th><th>Tanggal</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <a class="admin-back" href="/">← Kembali ke game</a>
+    </section>
+
+  </div>
+</body>
+</html>
